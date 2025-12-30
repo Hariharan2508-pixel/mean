@@ -1,0 +1,50 @@
+<div class="container">
+  <h2>Product Inventory Management</h2>
+
+  <form class="product-form" (ngSubmit)="saveProduct()">
+    <input type="text" placeholder="Product Code"
+           [(ngModel)]="product.productCode" name="code" required>
+
+    <input type="text" placeholder="Product Name"
+           [(ngModel)]="product.productName" name="name" required>
+
+    <input type="text" placeholder="Category"
+           [(ngModel)]="product.category" name="category" required>
+
+    <input type="number" placeholder="Price"
+           [(ngModel)]="product.price" name="price" required>
+
+    <button type="submit" class="btn primary">
+      {{ editId ? 'Update Product' : 'Add Product' }}
+    </button>
+
+    <button type="button" class="btn secondary" (click)="reset()" *ngIf="editId">
+      Cancel
+    </button>
+  </form>
+
+  <table class="product-table">
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price (₹)</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of products">
+        <td>{{ p.productCode }}</td>
+        <td>{{ p.productName }}</td>
+        <td>{{ p.category }}</td>
+        <td>{{ p.price }}</td>
+        <td>
+          <button class="btn edit" (click)="editProduct(p)">Edit</button>
+          <button class="btn delete" (click)="deleteProduct(p._id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
